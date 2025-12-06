@@ -225,7 +225,7 @@ species_country_list
 
 presence_table <- nd2_species_locations %>%
   mutate(value = 1) %>%
-  distinct() %>%    # remove duplicates
+  distinct() %>%   
   pivot_wider(
     names_from = `country/ocean`,
     values_from = value,
@@ -251,5 +251,6 @@ ggplot(presence_long, aes(x = country, y = species, fill = presence)) +
     plot.title = element_text(size = 14, face = "bold")
   ) +
   labs(title = "Presence/Absence of 5 Sitta Species across Countries")
+
 
 
